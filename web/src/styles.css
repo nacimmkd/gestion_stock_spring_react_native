@@ -1,0 +1,124 @@
+:root {
+  --primary-color: #374151;
+  --primary-hover: #2f3949;
+  --secondary-hover: #edf4ff;
+  --accent-color: #0a65f6;
+
+  --background-color: #f1f2f5;
+  --surface-color: #ffffff;
+
+  --text-color: #111827;
+  --text-secondary: #667085;
+  --text-muted: #98a2b3;
+
+  --border-color: #e1e5eb;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+  /* navbar */
+
+  --navbar-background: #202c43;
+  --navbar-text-color: #ffffff;
+  --navbar-active-background: #314c7e;
+
+  /* stock */
+
+  --stock-normal-bg: #374151;
+  --stock-normal-color: #ffffff;
+
+  --stock-low-bg: #fff2c7;
+  --stock-low-color: #7f3f0b;
+
+  --stock-out-bg: #fee2e2;
+  --stock-out-color: #c80000;
+
+  /* cards */
+
+  --card-background: var(--surface-color);
+  --card-hover-background: var(--secondary-hover);
+  --card-padding: 16px;
+  --card-radius: 12px;
+  --card-border: var(--border-color);
+  --card-shadow: var(--shadow-card);
+
+  /* motion */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+
+  --font-family: 'Roboto', Arial, sans-serif;
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100vh;
+  width: 100vw;
+  font-family: var(--font-family);
+}
+
+body {
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+.container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}

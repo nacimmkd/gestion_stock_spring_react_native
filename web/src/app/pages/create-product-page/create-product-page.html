@@ -1,0 +1,13 @@
+<main class="create-page">
+  <header class="page-header">
+    <h1 class="page-title">Nouveau produit</h1>
+    <p class="page-subtitle">Renseignez les informations du produit à ajouter à l'inventaire.</p>
+  </header>
+
+  <product-create-form
+    [submitting]="submitting()"
+    [error]="error()"
+    (save)="onSaveProduct($event)"
+    (cancel)="backToProducts()"
+  />
+</main>

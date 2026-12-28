@@ -1,0 +1,161 @@
+@let p = product();
+@let s = status();
+
+<div class="form-header">
+  <div class="header-text">
+    <div class="title-row">
+      <h2 class="form-title">Modifier le produit</h2>
+      <badge [label]="s.label" [variant]="s.variant" size="sm" />
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="close-btn"
+    aria-label="Annuler la modification"
+    [disabled]="submitting()"
+    (click)="onCancel()"
+  >
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+</div>
+
+<form class="update-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <section class="form-section" aria-label="Informations générales">
+    <div class="field">
+      <label class="field-label" for="edit-name">
+        Nom du produit <span class="required" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="edit-name"
+        type="text"
+        formControlName="name"
+        class="field-control"
+        [class.invalid]="isInvalid('name')"
+        placeholder="Ex : Clavier mécanique"
+      />
+      @if (isInvalid('name')) {
+        <span class="field-error">Le nom du produit est obligatoire.</span>
+      }
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label" for="edit-reference">
+          Référence <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="edit-reference"
+          type="text"
+          formControlName="reference"
+          class="field-control"
+          [class.invalid]="isInvalid('reference')"
+          placeholder="Ex : REF-001"
+        />
+        @if (isInvalid('reference')) {
+          <span class="field-error">La référence est obligatoire.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="edit-categoryId">
+          Catégorie <span class="required" aria-hidden="true">*</span>
+        </label>
+        <category-select
+          inputId="edit-categoryId"
+          formControlName="categoryId"
+          [invalid]="isInvalid('categoryId')"
+          [submitting]="submitting()"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="edit-description">
+        Description <span class="optional">(optionnel)</span>
+      </label>
+      <textarea
+        id="edit-description"
+        formControlName="description"
+        rows="4"
+        class="field-control field-textarea"
+        placeholder="Ajoutez une description du produit..."
+      ></textarea>
+    </div>
+  </section>
+
+  <section class="form-section" aria-label="Stock et seuil">
+    <h3 class="section-label">Stock &amp; seuil d'alerte</h3>
+
+    <div class="stock-grid">
+      <div class="stock-card">
+        <div class="stock-meta">
+          <span class="stock-meta-label">Stock actuel</span>
+          <span class="stock-meta-hint">Modifiable via les mouvements</span>
+        </div>
+        <span class="stock-meta-value">{{ p.quantity ?? 0 }}</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="edit-alertThreshold">
+          Seuil d'alerte <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="edit-alertThreshold"
+          type="number"
+          min="0"
+          step="1"
+          formControlName="alertThreshold"
+          class="field-control"
+          [class.invalid]="isInvalid('alertThreshold')"
+          placeholder="Ex : 10"
+        />
+        @if (isInvalid('alertThreshold')) {
+          <span class="field-error">Entier positif ou nul requis.</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (error()) {
+    <p class="submit-error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="form-actions">
+    @if (form.dirty) {
+      <span class="dirty-hint">Modifications non enregistrées</span>
+    }
+    <div class="action-buttons">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        [disabled]="submitting()"
+        (click)="onCancel()"
+      >
+        Annuler
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="submitting() || form.pristine">
+        {{ submitting() ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </div>
+</form>
+
+<confirm-dialog
+  [visible]="showCancelDialog()"
+  title="Annuler les modifications ?"
+  message="Vous avez des modifications non enregistrées. Voulez-vous vraiment les abandonner ?"
+  confirmLabel="Abandonner"
+  cancelLabel="Continuer"
+  [destructive]="true"
+  (confirm)="confirmCancel()"
+  (cancel)="showCancelDialog.set(false)"
+/>

@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  min-width: 0;
+  animation: motion-fade-up var(--duration-base) var(--ease-out) both;
+}
+
+:host:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+:host:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+:host:nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 120px;
+  padding: 26px 24px;
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.stat-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.stat-icon mat-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  line-height: 24px;
+}
+
+.stat-icon-default {
+  background-color: var(--background-color);
+  color: var(--text-secondary);
+}
+
+.stat-icon-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.stat-icon-warning {
+  background-color: var(--stock-low-bg);
+  color: var(--stock-low-color);
+}
+
+.stat-icon-danger {
+  background-color: var(--stock-out-bg);
+  color: var(--stock-out-color);
+}
+
+.stat-icon-info {
+  background-color: var(--secondary-hover);
+  color: var(--accent-color);
+}
+
+.stat-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--text-color);
+}

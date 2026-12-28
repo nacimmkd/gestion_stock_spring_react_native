@@ -1,0 +1,27 @@
+<section class="panel" aria-label="Produits par catégorie">
+  <div class="panel-header">
+    <h2 class="panel-title">Produits par catégorie</h2>
+    <span class="panel-meta">{{ rows().length }} catégories</span>
+  </div>
+
+  @if (rows().length > 0) {
+    <ul class="category-list">
+      @for (row of rows(); track row.name) {
+        <li class="category-item">
+          <div class="category-row">
+            <span class="category-name">{{ row.name }}</span>
+            <span class="category-values">
+              <strong>{{ row.count }}</strong>
+              <span class="category-percent">{{ row.sharePercent }} %</span>
+            </span>
+          </div>
+          <div class="track">
+            <div class="track-fill" [style.width.%]="row.widthPercent"></div>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">Aucune catégorie disponible.</p>
+  }
+</section>

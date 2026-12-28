@@ -1,6 +1,6 @@
 import axios, { type AxiosError } from "axios";
 
-const API_URL: string = "http://10.27.112.66:8080/api/v1";
+const API_URL: string = "http://10.216.162.66:8080/api/v1";
 
 export const api = axios.create({
     baseURL: API_URL,

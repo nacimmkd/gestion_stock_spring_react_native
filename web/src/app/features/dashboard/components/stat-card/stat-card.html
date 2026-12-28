@@ -1,0 +1,18 @@
+<div class="stat-card">
+  <div
+    class="stat-icon"
+    [class.stat-icon-default]="variant() === 'default'"
+    [class.stat-icon-primary]="variant() === 'primary'"
+    [class.stat-icon-warning]="variant() === 'warning'"
+    [class.stat-icon-danger]="variant() === 'danger'"
+    [class.stat-icon-info]="variant() === 'info'"
+    aria-hidden="true"
+  >
+    <mat-icon>{{ icon() }}</mat-icon>
+  </div>
+
+  <div class="stat-body">
+    <p class="stat-label">{{ label() }}</p>
+    <p class="stat-value">{{ value() }}</p>
+  </div>
+</div>

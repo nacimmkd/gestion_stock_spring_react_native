@@ -1,0 +1,413 @@
+:host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px;
+  overflow-y: auto;
+
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+  animation: motion-fade-up var(--duration-base) var(--ease-out) both;
+}
+
+/* ---------- 1. Ligne : statut + boutons ---------- */
+
+.details-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -10px;
+}
+
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface-color);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--secondary-hover);
+  color: var(--text-color);
+  border-color: var(--text-muted);
+}
+
+.close-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.details-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.details-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--primary-color);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tool-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.tool-btn-danger {
+  background: var(--stock-out-bg);
+  border-color: var(--stock-out-bg);
+  color: var(--stock-out-color);
+}
+
+.tool-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* ---------- 2. Nom ---------- */
+
+.details-name {
+  margin: -6px 0 0;
+  min-width: 0;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: var(--text-color);
+}
+
+/* ---------- 3 & 4. Catégorie / Description ---------- */
+
+.details-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.field-label {
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.field-value {
+  color: var(--text-secondary);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  margin: auto 0;
+  padding: 30px;
+  overflow: hidden;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navbar-background), var(--navbar-active-background));
+  box-shadow: 0 8px 24px rgba(32, 44, 67, 0.16);
+}
+
+.hero-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.hero-value {
+  margin: 12px 0 26px;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.gauge {
+  position: relative;
+  height: 9px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gauge-fill {
+  width: var(--level, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #80b5ff, #fff);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.gauge-mark {
+  position: absolute;
+  top: -5px;
+  left: var(--threshold);
+  width: 2px;
+  height: 19px;
+  border-radius: 4px;
+  background: #ffd166;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.5);
+}
+
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.hero-foot strong {
+  color: #ffd166;
+}
+
+/* ---------- Mouvement de stock ---------- */
+
+.movement {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.movement-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+}
+
+.step-btn {
+  height: 46px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 21px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.step-btn:hover {
+  background: var(--secondary-hover);
+  border-color: var(--primary-color);
+}
+
+.stepper input {
+  min-width: 0;
+  height: 46px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.stepper input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+}
+
+.chip {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface-color);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.chip:hover {
+  background: var(--secondary-hover);
+  border-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.actions button {
+  min-height: 48px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.movement-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--stock-out-bg);
+  color: var(--stock-out-color);
+  font-size: 13px;
+  font-weight: 500;
+  animation: motion-fade-up var(--duration-fast) var(--ease-out) both;
+}
+
+.step-btn:disabled,
+.stepper input:disabled,
+.chip:disabled,
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.actions button:hover:not(:disabled) {
+  filter: brightness(0.94);
+  transform: translateY(-2px);
+}
+
+.actions button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-in {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.btn-out {
+  background: var(--stock-out-bg);
+  color: var(--stock-out-color);
+}
+
+/* ---------- États (chargement / erreur / vide) ---------- */
+
+.state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.state-error {
+  color: var(--stock-out-color);
+}
+
+.retry-btn {
+  padding: 7px 14px;
+  border: 1px solid var(--stock-out-color);
+  border-radius: 8px;
+  background: var(--surface-color);
+  color: var(--stock-out-color);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.retry-btn:hover {
+  opacity: 0.85;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  :host {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .hero {
+    padding: 24px;
+  }
+
+  .hero-value {
+    font-size: 58px;
+  }
+
+  .chips {
+    gap: 6px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,27 @@
+@let p = product();
+@let s = status();
+
+<article
+  class="card"
+  role="button"
+  tabindex="0"
+  (click)="selected.emit(p)"
+  (keydown.enter)="selected.emit(p)"
+  (keydown.space)="$event.preventDefault(); selected.emit(p)"
+>
+  <div class="card-top">
+    <span class="card-category">{{ p.category?.name }}</span>
+    <badge [label]="s.label" [variant]="s.variant" size="sm" />
+  </div>
+
+  <h3 class="card-name">{{ p.name }}</h3>
+
+  <div class="card-bottom">
+    <span class="card-quantity"
+      >Quantité : <strong>{{ p.quantity }}</strong></span
+    >
+    <span class="card-threshold"
+      >Seuil : <strong>{{ p.alertThreshold }}</strong></span
+    >
+  </div>
+</article>

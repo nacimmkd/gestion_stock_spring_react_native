@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+.field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--stock-out-color);
+}
+
+.inline-retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}

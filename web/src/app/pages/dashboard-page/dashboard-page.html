@@ -1,0 +1,55 @@
+<main class="dashboard">
+  <header class="dashboard-header">
+    <div>
+      <h1 class="dashboard-title">Tableau de bord</h1>
+      <p class="dashboard-subtitle">Vue d'ensemble de votre inventaire</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      [disabled]="dashboard.isLoading()"
+      (click)="refresh()"
+    >
+      <mat-icon aria-hidden="true">refresh</mat-icon>
+      <span>Actualiser</span>
+    </button>
+  </header>
+
+  @if (dashboard.isLoading()) {
+    <div class="state">
+      <loading label="Chargement du tableau de bord..." />
+    </div>
+  } @else if (dashboard.error()) {
+    <div class="state state-error" role="alert">
+      <p>Impossible de charger les données du tableau de bord.</p>
+      <button type="button" class="retry-btn" (click)="refresh()">Réessayer</button>
+    </div>
+  } @else if (data(); as d) {
+    <section class="stats-grid" aria-label="Indicateurs clés">
+      <stat-card
+        label="Produits"
+        [value]="d.totalProducts ?? 0"
+        icon="inventory_2"
+        variant="primary"
+      />
+      <stat-card
+        label="Quantité totale"
+        [value]="d.totalQuantity ?? 0"
+        icon="layers"
+        variant="primary"
+      />
+      <stat-card label="Stock faible" [value]="d.lowStock ?? 0" icon="warning" variant="primary" />
+      <stat-card label="En rupture" [value]="d.outOfStock ?? 0" icon="error" variant="primary" />
+    </section>
+
+    <section class="panels-grid">
+      <stock-distribution
+        [normal]="d.normalStock ?? 0"
+        [low]="d.lowStock ?? 0"
+        [out]="d.outOfStock ?? 0"
+      />
+      <category-breakdown [categories]="d.productsByCategory ?? []" />
+    </section>
+  }
+</main>

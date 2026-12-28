@@ -1,0 +1,31 @@
+@if (loading() && products().length === 0) {
+  <loading label="Chargement des produits..." />
+} @else if (error() && products().length === 0) {
+  <div class="state state-error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="retry-btn" (click)="retry.emit()">Réessayer</button>
+  </div>
+} @else if (!loading() && products().length === 0) {
+  <div class="state">
+    <p>Aucun produit trouvé.</p>
+  </div>
+} @else {
+  @for (product of products(); track product.id ?? $index) {
+    <product-card [product]="product" (selected)="selectedProduct.emit($event)" />
+  }
+
+  @if (error()) {
+    <div class="inline-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="retry-btn" (click)="retry.emit()">Réessayer</button>
+    </div>
+  }
+
+  @if (hasMore()) {
+    <div class="load_btn_container">
+      <button type="button" class="load_btn" [disabled]="loading()" (click)="loadMore.emit()">
+        {{ loading() ? 'Chargement...' : 'Charger plus' }}
+      </button>
+    </div>
+  }
+}

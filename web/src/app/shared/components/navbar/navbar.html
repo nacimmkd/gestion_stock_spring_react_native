@@ -1,0 +1,25 @@
+<nav class="navbar" [class.opened]="isOpened()" (mouseenter)="open()" (mouseleave)="close()">
+  <div class="logo">
+    <mat-icon>package_2</mat-icon>
+    <p>Stocki</p>
+  </div>
+  <div class="nav-items">
+    <a
+      class="nav-item"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <mat-icon>dashboard</mat-icon>
+      <p>Tableau de bord</p>
+    </a>
+    <a class="nav-item" routerLink="/products" routerLinkActive="active">
+      <mat-icon>inventory_2</mat-icon>
+      <p>Produits</p>
+    </a>
+    <a class="nav-item" routerLink="/create" routerLinkActive="active">
+      <mat-icon>add_box</mat-icon>
+      <p>Ajouter</p>
+    </a>
+  </div>
+</nav>

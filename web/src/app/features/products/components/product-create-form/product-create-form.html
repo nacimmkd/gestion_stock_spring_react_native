@@ -1,0 +1,136 @@
+<form class="form-layout" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <section class="card" aria-labelledby="section-general">
+    <div class="card-header">
+      <h2 id="section-general" class="card-title">Informations générales</h2>
+      <p class="card-subtitle">Identification et description du produit.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="name">
+        Nom du produit <span class="required" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        class="field-control"
+        [class.invalid]="isInvalid('name')"
+        placeholder="Ex : Clavier mécanique"
+      />
+      @if (isInvalid('name')) {
+        <span class="field-error">Le nom du produit est obligatoire.</span>
+      }
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label" for="reference">
+          Référence <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="reference"
+          type="text"
+          formControlName="reference"
+          class="field-control"
+          [class.invalid]="isInvalid('reference')"
+          placeholder="Ex : REF-001"
+        />
+        @if (isInvalid('reference')) {
+          <span class="field-error">La référence est obligatoire.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="categoryId">
+          Catégorie <span class="required" aria-hidden="true">*</span>
+        </label>
+        <category-select
+          inputId="categoryId"
+          formControlName="categoryId"
+          [invalid]="isInvalid('categoryId')"
+          [submitting]="submitting()"
+        />
+      </div>
+    </div>
+
+    <div class="field field-grow">
+      <label class="field-label" for="description">
+        Description <span class="optional">(optionnel)</span>
+      </label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="6"
+        class="field-control field-textarea"
+        placeholder="Ajoutez une description du produit..."
+      ></textarea>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="section-stock">
+    <div class="card-header">
+      <h2 id="section-stock" class="card-title">Gestion du stock</h2>
+      <p class="card-subtitle">Définissez le stock de départ et le seuil d'alerte.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="quantity">
+        Quantité initiale <span class="required" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="quantity"
+        type="number"
+        min="0"
+        step="1"
+        formControlName="quantity"
+        class="field-control"
+        [class.invalid]="isInvalid('quantity')"
+        placeholder="0"
+      />
+      @if (isInvalid('quantity')) {
+        <span class="field-error">Entrez un entier positif ou nul.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="alertThreshold">
+        Seuil d'alerte <span class="required" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="alertThreshold"
+        type="number"
+        min="0"
+        step="1"
+        formControlName="alertThreshold"
+        class="field-control"
+        [class.invalid]="isInvalid('alertThreshold')"
+        placeholder="Ex : 10"
+      />
+      @if (isInvalid('alertThreshold')) {
+        <span class="field-error">Entrez un entier positif ou nul.</span>
+      }
+    </div>
+
+    <p class="hint">
+      Le produit passera en stock faible lorsque sa quantité atteindra ou passera sous ce seuil, et
+      en rupture à 0.
+    </p>
+  </section>
+
+  @if (error()) {
+    <p class="submit-error" role="alert">{{ error() }}</p>
+  }
+
+  <footer class="form-footer">
+    <span class="footer-note">
+      Les champs marqués <span class="required">*</span> sont obligatoires.
+    </span>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="cancel.emit()">Annuler</button>
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Création...' : 'Créer le produit' }}
+      </button>
+    </div>
+  </footer>
+</form>

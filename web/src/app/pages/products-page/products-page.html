@@ -1,0 +1,86 @@
+@let mode = panelMode();
+@let hasPanel = mode !== 'none';
+
+<main class="page-container">
+  <div class="page-body" [class.has-panel]="hasPanel">
+    <div class="list-filters">
+      <div class="list-header">
+        <div class="filters-center">
+          <search-field
+            class="header-search"
+            [(value)]="searchTerm"
+            placeholder="Rechercher un produit..."
+            ariaLabel="Rechercher un produit"
+            (search)="onSearch($event)"
+          />
+
+          <select-field
+            class="status-select"
+            [options]="statusOptions"
+            [value]="selectedStatus() ?? ''"
+            placeholder="Filtrer"
+            ariaLabel="Filtrer par statut"
+            icon="filter"
+            align="right"
+            [active]="selectedStatus() !== null"
+            (valueChange)="onStatusChange($event)"
+          />
+        </div>
+      </div>
+    </div>
+
+    <section class="list-column" aria-label="Catalogue des produits">
+      <product-list
+        [products]="products()"
+        [loading]="loading()"
+        [error]="error()"
+        [hasMore]="hasMore()"
+        (selectedProduct)="select($event.id)"
+        (loadMore)="loadNextPage()"
+        (retry)="retry()"
+      />
+    </section>
+
+    <aside
+      class="details-panel"
+      [class.open]="hasPanel"
+      [attr.aria-hidden]="!hasPanel"
+      [attr.inert]="hasPanel ? null : ''"
+      aria-label="Panneau de détails"
+    >
+      @if (mode === 'view') {
+        <product-details
+          [product]="selectedProductValue()"
+          [loading]="selectedProduct.isLoading()"
+          [error]="selectedProductError()"
+          [movementPending]="movementPending()"
+          [movementError]="movementError()"
+          (edit)="onEdit($event)"
+          (remove)="showDeleteDialog.set(true)"
+          (movement)="onMovement($event)"
+          (retry)="retrySelectedProduct()"
+          (close)="closeDetails()"
+        />
+      } @else if (mode === 'edit' && selectedProductValue(); as p) {
+        <product-update-form
+          [product]="p"
+          [submitting]="updatePending()"
+          [error]="updateError()"
+          (save)="onSaveProduct($event)"
+          (cancel)="cancelEdit()"
+        />
+      }
+    </aside>
+  </div>
+</main>
+
+<confirm-dialog
+  [visible]="showDeleteDialog()"
+  title="Supprimer le produit ?"
+  message="Cette action est irréversible."
+  confirmLabel="Supprimer"
+  cancelLabel="Annuler"
+  [destructive]="true"
+  (confirm)="confirmDelete()"
+  (cancel)="showDeleteDialog.set(false)"
+/>

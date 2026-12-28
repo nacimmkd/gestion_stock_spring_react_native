@@ -1,0 +1,141 @@
+<ng-template #closeButton>
+  <button type="button" class="close-btn" aria-label="Fermer les détails" (click)="close.emit()">
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+</ng-template>
+
+@if (loading()) {
+  <div class="details-header">
+    <ng-container *ngTemplateOutlet="closeButton" />
+  </div>
+  <loading label="Chargement du produit..." />
+} @else if (error()) {
+  <div class="details-header">
+    <ng-container *ngTemplateOutlet="closeButton" />
+  </div>
+  <div class="state state-error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="retry-btn" (click)="retry.emit()">Réessayer</button>
+  </div>
+} @else if (product(); as p) {
+  @let s = status();
+
+  <div class="details-toolbar">
+    <p class="details-status">
+      <span class="field-label">Statut :</span>
+      <badge [label]="s.label" [variant]="s.variant" />
+    </p>
+
+    <div class="toolbar-actions">
+      <button type="button" class="tool-btn" (click)="onEdit()">Modifier</button>
+      <button type="button" class="tool-btn tool-btn-danger" (click)="onRemove()">Supprimer</button>
+      <ng-container *ngTemplateOutlet="closeButton" />
+    </div>
+  </div>
+
+  <h2 class="details-name">{{ p.name }}</h2>
+
+  <p class="details-field">
+    <span class="field-label">Catégorie :</span>
+    <span class="field-value">{{ p.category?.name }}</span>
+  </p>
+
+  <p class="details-field">
+    <span class="field-label">Description :</span>
+    <span class="field-value">{{ p.description }}</span>
+  </p>
+
+  <section class="hero" aria-label="Niveau de stock">
+    <p class="hero-label">Quantité en stock</p>
+    <p class="hero-value">{{ p.quantity }}</p>
+
+    <div class="gauge" [style.--level.%]="level()" style="--threshold: 33.33%">
+      <div class="gauge-fill"></div>
+      <span class="gauge-mark"></span>
+    </div>
+
+    <div class="hero-foot">
+      <span>0</span>
+      <span
+        >Seuil d'alerte : <strong>{{ p.alertThreshold }}</strong></span
+      >
+    </div>
+  </section>
+
+  <form class="movement" (submit)="$event.preventDefault()">
+    <h3 class="movement-title">Mouvement de stock</h3>
+
+    <div class="stepper">
+      <button
+        type="button"
+        class="step-btn"
+        aria-label="Diminuer"
+        [disabled]="movementPending()"
+        (click)="step(-1)"
+      >
+        −
+      </button>
+      <input
+        #qty
+        type="number"
+        min="1"
+        [value]="amount()"
+        [disabled]="movementPending()"
+        (input)="setAmount(qty.value)"
+        aria-label="Quantité du mouvement"
+      />
+      <button
+        type="button"
+        class="step-btn"
+        aria-label="Augmenter"
+        [disabled]="movementPending()"
+        (click)="step(1)"
+      >
+        +
+      </button>
+    </div>
+
+    <div class="chips">
+      @for (n of quickSteps; track n) {
+        <button type="button" class="chip" [disabled]="movementPending()" (click)="step(n)">
+          {{ n > 0 ? '+' + n : n }}
+        </button>
+      }
+    </div>
+
+    @if (movementError()) {
+      <p class="movement-error" role="alert">{{ movementError() }}</p>
+    }
+
+    <div class="actions">
+      <button
+        type="button"
+        class="btn-in"
+        [disabled]="movementPending()"
+        (click)="submit('ENTREE')"
+      >
+        + Entrée
+      </button>
+      <button
+        type="button"
+        class="btn-out"
+        [disabled]="movementPending() || (p.quantity ?? 0) <= 0"
+        (click)="submit('SORTIE')"
+      >
+        − Sortie
+      </button>
+    </div>
+  </form>
+} @else {
+  <div class="state">
+    <p>Sélectionne un produit pour voir son détail.</p>
+  </div>
+}

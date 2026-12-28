@@ -1,0 +1,17 @@
+<select-field
+  [inputId]="inputId()"
+  [options]="options()"
+  [placeholder]="categories.isLoading() ? 'Chargement...' : 'Sélectionner une catégorie'"
+  [invalid]="invalid()"
+  [disabled]="categories.isLoading() || submitting() || formDisabled()"
+  [(value)]="value"
+  (valueChange)="onChange($event)"
+/>
+@if (categories.error()) {
+  <span class="field-error" role="alert">
+    Impossible de charger les catégories.
+    <button type="button" class="inline-retry" (click)="categories.reload()">Réessayer</button>
+  </span>
+} @else if (invalid()) {
+  <span class="field-error">Veuillez sélectionner une catégorie.</span>
+}

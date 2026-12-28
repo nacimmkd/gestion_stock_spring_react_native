@@ -1,0 +1,42 @@
+@if (visible()) {
+  <div class="dialog-backdrop" (click)="onCancel()">
+    <div
+      class="dialog"
+      [class.dialog-destructive]="destructive()"
+      [attr.role]="destructive() ? 'alertdialog' : 'dialog'"
+      aria-modal="true"
+      [attr.aria-labelledby]="title() ? titleId : null"
+      [attr.aria-describedby]="message() ? messageId : null"
+      (click)="$event.stopPropagation()"
+    >
+      @if (title()) {
+        <h2 class="dialog-title" [id]="titleId">{{ title() }}</h2>
+      }
+
+      @if (message()) {
+        <p class="dialog-message" [id]="messageId">{{ message() }}</p>
+      } @else {
+        <div class="dialog-message">
+          <ng-content />
+        </div>
+      }
+
+      <div class="dialog-actions">
+        @if (cancelLabel()) {
+          <button type="button" class="dialog-btn dialog-btn-cancel" (click)="onCancel()">
+            {{ cancelLabel() }}
+          </button>
+        }
+        <button
+          type="button"
+          class="dialog-btn"
+          [class.dialog-btn-confirm]="!destructive()"
+          [class.dialog-btn-destructive]="destructive()"
+          (click)="onConfirm()"
+        >
+          {{ confirmLabel() }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

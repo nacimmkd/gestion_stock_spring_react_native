@@ -1,0 +1,45 @@
+<section class="panel" aria-label="Répartition des stocks">
+  <div class="panel-header">
+    <h2 class="panel-title">Répartition des stocks</h2>
+    <span class="panel-meta">{{ total() }} produits</span>
+  </div>
+
+  @if (total() > 0) {
+    <div class="bar" role="img" aria-label="Répartition visuelle des statuts de stock">
+      @for (seg of segments(); track seg.status) {
+        @if (seg.count > 0) {
+          <div
+            class="bar-segment"
+            [class.segment-normal]="seg.status === 'NORMAL'"
+            [class.segment-low]="seg.status === 'FAIBLE'"
+            [class.segment-out]="seg.status === 'RUPTURE'"
+            [style.flex-grow]="seg.count"
+          ></div>
+        }
+      }
+    </div>
+
+    <ul class="legend">
+      @for (seg of segments(); track seg.status) {
+        <li class="legend-item">
+          <div class="legend-left">
+            <span
+              class="legend-dot"
+              [class.dot-normal]="seg.status === 'NORMAL'"
+              [class.dot-low]="seg.status === 'FAIBLE'"
+              [class.dot-out]="seg.status === 'RUPTURE'"
+              aria-hidden="true"
+            ></span>
+            <badge [label]="seg.label" [variant]="seg.variant" size="sm" />
+          </div>
+          <div class="legend-values">
+            <strong class="legend-count">{{ seg.count }}</strong>
+            <span class="legend-percent">{{ seg.percent }} %</span>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">Aucun produit enregistré pour le moment.</p>
+  }
+</section>

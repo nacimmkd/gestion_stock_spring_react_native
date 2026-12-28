@@ -1,0 +1,11 @@
+<span
+  class="spinner"
+  [class.spinner-sm]="size() === 'sm'"
+  [class.spinner-md]="size() === 'md'"
+  [class.spinner-lg]="size() === 'lg'"
+  aria-hidden="true"
+></span>
+
+@if (label()) {
+  <p class="loading-label">{{ label() }}</p>
+}
