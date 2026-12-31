@@ -6,7 +6,7 @@ import { Dashboard } from '../../../shared/api/types/types';
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
   private http = inject(HttpClient);
-  private readonly url = 'http://localhost:8080/api/v1/dashboard';
+  private readonly url = '/api/v1/dashboard';
 
   getDashboard(): Observable<Dashboard> {
     return this.http.get<Dashboard>(this.url);

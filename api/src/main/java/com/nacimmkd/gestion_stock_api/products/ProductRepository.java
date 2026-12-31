@@ -23,6 +23,8 @@ public interface ProductRepository extends JpaRepository<Product, UUID>, JpaSpec
     @EntityGraph(attributePaths = "category")
     Optional<Product> findById(@NonNull UUID id);
 
+    boolean existsByCategoryId(UUID categoryId);
+
     boolean existsByReference(String reference);
 
     boolean existsByReferenceAndIdNot(String reference, UUID id);

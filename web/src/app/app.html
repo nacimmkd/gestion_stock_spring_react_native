@@ -1,8 +1,9 @@
 <main class="app-container">
-  <navbar />
+  <navbar (logout)="auth.logout()" />
   <section class="content">
+    @if (auth.error()) { <p role="alert">{{ auth.error() }}</p> }
     <router-outlet />
   </section>
 </main>
-
 <out-of-stock-alert />
+

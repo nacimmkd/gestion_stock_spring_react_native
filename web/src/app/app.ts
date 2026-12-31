@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Auth } from './shared/auth';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './shared/components/navbar/navbar';
 import { OutOfStockAlert } from './features/products/components/out-of-stock-alert/out-of-stock-alert';
@@ -9,4 +10,10 @@ import { OutOfStockAlert } from './features/products/components/out-of-stock-ale
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  readonly auth = inject(Auth);
+
+  constructor() {
+    this.auth.check();
+  }
+}

@@ -13,7 +13,7 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private http = inject(HttpClient);
-  private readonly url = 'http://localhost:8080/api/v1/products';
+  private readonly url = '/api/v1/products';
 
   countOutOfStock(): Observable<number> {
     return this.http.get<number>(`${this.url}/out-of-stock/count`);

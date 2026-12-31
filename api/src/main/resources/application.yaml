@@ -3,24 +3,44 @@ spring:
     name: gestion_stock_api
 
   config:
-    import: optional:file:api/.env[.properties]
-
-  sql:
-    init:
-      mode: always
-
+    import: optional:file:.env[.properties],optional:file:api/.env[.properties]
 
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:5432/${POSTGRES_DB:gestion_stock}
     username: ${POSTGRES_USER:postgres}
     password: ${POSTGRES_PASSWORD:123}
 
-
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: true
-    defer-datasource-initialization: true
+
+server:
+  servlet:
+    session:
+      timeout: 5m
+      tracking-modes: cookie
+      cookie:
+        name: STOCK_LOGIN
+        path: /login/oauth2
+        http-only: true
+        same-site: lax
+        secure: ${app.auth.cookie-secure}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  access-token-duration: ${JWT_ACCESS_TOKEN_DURATION:1800}
+  refresh-token-duration: ${JWT_REFRESH_TOKEN_DURATION:604800}
+
+app:
+  auth:
+    cookie-secure: ${AUTH_COOKIE_SECURE:${SERVER_SERVLET_SESSION_COOKIE_SECURE:false}}
+    web-origin: ${AUTH_WEB_ORIGIN:http://localhost:4200}
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+      redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8080/login/oauth2/code/google}
+      success-url: ${GOOGLE_LOGIN_SUCCESS_URL:${app.auth.web-origin}}
 
 management:
   endpoints:
