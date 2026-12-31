@@ -1,8 +1,8 @@
 package com.nacimmkd.gestion_stock_api.auth.jwt;
 
+import com.nacimmkd.gestion_stock_api.auth.UserPrincipal;
 import com.nacimmkd.gestion_stock_api.user.Role;
 import com.nacimmkd.gestion_stock_api.user.User;
-import com.nacimmkd.gestion_stock_api.auth.UserPrincipal;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.JwtParser;
@@ -41,7 +41,7 @@ public class JwtService {
         };
         var now = Instant.now();
         var builder = Jwts.builder().issuer(ISSUER).subject(principal.id().toString())
-                .claim("type", type.claim)
+                .claim("type", type.name())
                 .claim("tenantId", principal.tenantId().toString())
                 .claim("role", principal.role().name())
                 .claim("email", principal.email())
@@ -64,7 +64,7 @@ public class JwtService {
 
     private Claims parseClaims(String token, JwtType expectedType) {
         var claims = parser.parseSignedClaims(token).getPayload();
-        if (claims.getExpiration() == null || !expectedType.claim.equals(claims.get("type"))) {
+        if (claims.getExpiration() == null || !expectedType.name().equals(claims.get("type"))) {
             throw new JwtException("Type ou expiration du jeton invalide");
         }
         return claims;
@@ -79,8 +79,6 @@ public class JwtService {
                 required(claims, "emailVerified", Boolean.class));
     }
 
-    public record RefreshClaims(UserPrincipal principal, int tokenVersion) {}
-
     private static <T> T required(Claims claims, String name, Class<T> type) {
         var value = claims.get(name, type);
         if (value == null) {
@@ -88,4 +86,6 @@ public class JwtService {
         }
         return value;
     }
+
+    public record RefreshClaims(UserPrincipal principal, int tokenVersion) {}
 }

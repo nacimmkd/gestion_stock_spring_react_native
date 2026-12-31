@@ -13,5 +13,7 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     Optional<User> findByProviderAndProviderUserId(AuthProvider provider, String providerUserId);
 
+    Optional<User> findByEmailAndTenant_NameAndActiveTrue(String email, String tenantName);
+
     boolean existsByIdAndActiveTrue(UUID id);
 }

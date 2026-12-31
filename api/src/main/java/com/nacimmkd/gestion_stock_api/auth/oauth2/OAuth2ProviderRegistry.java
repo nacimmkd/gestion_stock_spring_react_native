@@ -4,6 +4,7 @@ import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -15,7 +16,7 @@ public class OAuth2ProviderRegistry {
 
     public OAuth2ProviderRegistry(List<OAuth2Provider> list) {
         this.providers = list.stream().collect(Collectors.toMap(
-                p -> p.provider().getRegistrationId(), Function.identity()));
+                p -> p.provider().name().toLowerCase(Locale.ROOT), Function.identity()));
     }
 
     public OAuth2Provider get(String registrationId) {

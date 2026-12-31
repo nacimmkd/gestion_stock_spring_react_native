@@ -4,17 +4,22 @@ import com.nacimmkd.gestion_stock_api.auth.jwt.Jwt;
 import com.nacimmkd.gestion_stock_api.auth.jwt.JwtService;
 import com.nacimmkd.gestion_stock_api.auth.jwt.JwtType;
 import com.nacimmkd.gestion_stock_api.auth.oauth2.OAuth2ProviderRegistry;
+import com.nacimmkd.gestion_stock_api.auth.oauth2.OAuth2UserInfo;
+import com.nacimmkd.gestion_stock_api.tenant.GuestDataSeeder;
+import com.nacimmkd.gestion_stock_api.tenant.TenantRegistrationService;
 import com.nacimmkd.gestion_stock_api.user.User;
 import com.nacimmkd.gestion_stock_api.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.user.OAuth2User;
-import org.springframework.security.oauth2.jwt.JwtException;
+import io.jsonwebtoken.JwtException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -23,12 +28,25 @@ public class AuthService {
     private final UserRepository users;
     private final JwtService jwtService;
     private final OAuth2ProviderRegistry oauth2Registry;
+    private final TenantRegistrationService registrationService;
+    private final GuestDataSeeder guestDataSeeder;
 
     @Transactional
     public AuthTokens login(String registrationId, OAuth2User oauthUser) {
-        var identity = oauth2Registry.get(registrationId)
-                .extractIdentity(oauthUser);
-        return issueTokens(getUserOrThrow(identity));
+        var provider = oauth2Registry.get(registrationId);
+        var info = provider.extractUserInfo(oauthUser);
+        var user = findOrRegister(provider.provider(), info);
+        return issueTokens(user);
+    }
+
+    @Transactional
+    public AuthTokens loginAsGuest() {
+        var subject = UUID.randomUUID().toString();
+        var user = registrationService.register("Invité",
+                "guest-" + subject + "@guest.local", null, AuthProvider.GUEST, subject);
+        users.flush();
+        guestDataSeeder.seedFor(user.getTenant().getId());
+        return issueTokens(user);
     }
 
     @Transactional(readOnly = true)
@@ -87,6 +105,20 @@ public class AuthService {
                 .filter(User::isActive)
                 .filter(user -> principal.equals(UserPrincipal.from(user, true)))
                 .orElseThrow(this::unauthorized);
+    }
+
+    private User findOrRegister(AuthProvider provider, OAuth2UserInfo info) {
+        return users.findByProviderAndProviderUserId(provider, info.providerUserId())
+                .map(existing -> {
+                    if (!existing.isActive()) {
+                        throw new OAuth2AuthenticationException("access_denied");
+                    }
+                    existing.updateProfile(info.name(), info.email(), info.picture());
+                    return existing;
+                })
+                .orElseGet(() -> registrationService.register(
+                        info.name(), info.email(), info.picture(),
+                        provider, info.providerUserId()));
     }
 
     private void assertExistsByIdAndActive(UserPrincipal principal) {

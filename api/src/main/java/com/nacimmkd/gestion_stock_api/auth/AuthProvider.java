@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AuthProvider {
-    GOOGLE("google");
-
-    private final String registrationId;
+    GOOGLE,
+    GUEST
 }
