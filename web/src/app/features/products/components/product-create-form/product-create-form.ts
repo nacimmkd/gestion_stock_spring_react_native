@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProductCreateRequest } from '../../../../shared/api/types/types';
+import { nonBlankValidator } from '../../../../shared/validators/non-blank.validator';
 import { CategorySelect } from '../../../categories/components/category-select/category-select';
 
 type FormField = 'name' | 'reference' | 'categoryId' | 'quantity' | 'alertThreshold';
@@ -21,8 +22,8 @@ export class ProductCreateForm {
   cancel = output<void>();
 
   form = this.fb.nonNullable.group({
-    name: ['', [Validators.required]],
-    reference: ['', [Validators.required]],
+    name: ['', [nonBlankValidator]],
+    reference: ['', [nonBlankValidator]],
     categoryId: ['', [Validators.required]],
     quantity: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
     alertThreshold: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
@@ -37,19 +38,12 @@ export class ProductCreateForm {
   onSubmit(): void {
     if (this.submitting()) return;
 
-    const raw = this.form.getRawValue();
-    if (!raw.name.trim()) {
-      this.form.controls.name.setErrors({ required: true });
-    }
-    if (!raw.reference.trim()) {
-      this.form.controls.reference.setErrors({ required: true });
-    }
-
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
+    const raw = this.form.getRawValue();
     const payload: ProductCreateRequest = {
       name: raw.name.trim(),
       reference: raw.reference.trim(),

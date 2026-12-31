@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ProductList } from '../../features/products/components/product-list/product-list';
 import { ProductService } from '../../features/products/services/product-service';
+import { extractApiError } from '../../shared/api/api-error';
 import {
   ProductDetails as DetailedProduct,
   ProductSummary,
@@ -47,6 +48,7 @@ export class ProductsPage {
   movementError = signal<string | null>(null);
   updatePending = signal(false);
   updateError = signal<string | null>(null);
+  deleteError = signal<string | null>(null);
   searchTerm = signal('');
   selectedStatus = signal<StockStatus | null>(null);
   private readonly activeSearch = signal('');
@@ -137,6 +139,7 @@ export class ProductsPage {
     this.selectedProductId.set(productId ?? null);
     this.movementError.set(null);
     this.updateError.set(null);
+    this.deleteError.set(null);
     this.panelMode.set(productId ? 'view' : 'none');
   }
 
@@ -144,6 +147,7 @@ export class ProductsPage {
     this.selectedProductId.set(null);
     this.movementError.set(null);
     this.updateError.set(null);
+    this.deleteError.set(null);
     this.panelMode.set('none');
   }
 
@@ -175,12 +179,8 @@ export class ProductsPage {
         this.updatePending.set(false);
       },
       error: (err) => {
-        const message =
-          err?.error?.message ||
-          (typeof err?.error === 'string' && err.error.trim() ? err.error : null) ||
-          'Impossible de modifier le produit.';
         if (this.selectedProductId() === id) {
-          this.updateError.set(message);
+          this.updateError.set(extractApiError(err, 'Impossible de modifier le produit.'));
         }
         this.updatePending.set(false);
       },
@@ -192,13 +192,18 @@ export class ProductsPage {
     if (!id) return;
 
     this.showDeleteDialog.set(false);
+    this.deleteError.set(null);
     this.productService.deleteProduct(id).subscribe({
       next: () => {
         this.products.update((list) => list.filter((p) => p.id !== id));
         this.totalElements.update((count) => (count !== null && count > 0 ? count - 1 : count));
         this.closeDetails();
       },
-      error: (err) => console.error('Impossible de supprimer le produit.', err),
+      error: (err) => {
+        if (this.selectedProductId() === id) {
+          this.deleteError.set(extractApiError(err, 'Impossible de supprimer le produit.'));
+        }
+      },
     });
   }
 
@@ -224,12 +229,8 @@ export class ProductsPage {
         this.movementPending.set(false);
       },
       error: (err) => {
-        const message =
-          err?.error?.message ||
-          (typeof err?.error === 'string' && err.error.trim() ? err.error : null) ||
-          'Impossible de mettre à jour le stock.';
         if (this.selectedProductId() === id) {
-          this.movementError.set(message);
+          this.movementError.set(extractApiError(err, 'Impossible de mettre à jour le stock.'));
         }
         this.movementPending.set(false);
       },

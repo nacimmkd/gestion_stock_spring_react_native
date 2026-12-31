@@ -29,19 +29,22 @@ public class GuestDataSeeder {
 
     public void seedFor(UUID tenantId) {
         var random = ThreadLocalRandom.current();
+        int number = 1;
 
-        CATALOG.forEach((category, products) -> {
+        for (var entry : CATALOG.entrySet()) {
             var categoryId = UUID.randomUUID();
             jdbc.update("INSERT INTO categories (id, tenant_id, name) VALUES (?, ?, ?)",
-                    categoryId, tenantId, category);
+                    categoryId, tenantId, entry.getKey());
 
-            for (var product : products) {
+            for (var product : entry.getValue()) {
                 jdbc.update("""
-                        INSERT INTO products (id, tenant_id, category_id, name, quantity, price)
-                        VALUES (?, ?, ?, ?, ?, ?)""",
+                        INSERT INTO products (id, tenant_id, category_id, name, reference,
+                                              quantity, alert_threshold, created_at, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, now(), now())""",
                         UUID.randomUUID(), tenantId, categoryId, product,
-                        random.nextInt(5, 100), random.nextInt(2, 200));
+                        "REF-%03d".formatted(number++),
+                        random.nextInt(0, 20), 10);
             }
-        });
+        }
     }
 }

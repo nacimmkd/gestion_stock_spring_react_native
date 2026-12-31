@@ -67,7 +67,7 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**",
                                 "/oauth2/authorization/google", "/login/oauth2/code/google").permitAll()
-                        .requestMatchers(HttpMethod.POST, CookieService.REFRESH_PATH).permitAll()
+                        .requestMatchers(HttpMethod.POST, CookieService.REFRESH_PATH, "/api/v1/auth/guest").permitAll()
                         .anyRequest().authenticated());
 
         if (!clientId.isBlank() && !clientSecret.isBlank()) {

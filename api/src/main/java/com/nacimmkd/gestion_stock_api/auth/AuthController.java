@@ -19,6 +19,14 @@ public class AuthController {
     private final AuthService authService;
     private final CookieService cookies;
 
+    @PostMapping("/api/v1/auth/guest")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void loginAsGuest(HttpServletResponse response) {
+        var tokens = authService.loginAsGuest();
+        response.addCookie(cookies.accessCookie(tokens.access()));
+        response.addCookie(cookies.refreshCookie(tokens.refresh()));
+    }
+
     @GetMapping("/api/v1/auth/me")
     AuthenticatedUser me(@AuthenticationPrincipal UserPrincipal principal) {
         return authService.getMe(principal);

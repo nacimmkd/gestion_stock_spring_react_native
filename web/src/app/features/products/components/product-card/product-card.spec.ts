@@ -11,6 +11,14 @@ describe('ProductCard', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductCard);
+    fixture.componentRef.setInput('product', {
+      id: '1',
+      name: 'Clavier mécanique',
+      quantity: 12,
+      alertThreshold: 5,
+      status: 'NORMAL',
+      category: { id: 'cat-1', name: 'Informatique' },
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

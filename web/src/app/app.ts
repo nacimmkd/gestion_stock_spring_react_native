@@ -1,8 +1,8 @@
-import { Auth } from './shared/auth';
-import { Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Navbar } from './shared/components/navbar/navbar';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterOutlet } from '@angular/router';
+import { AuthService } from './features/auth/services/auth-service';
 import { OutOfStockAlert } from './features/products/components/out-of-stock-alert/out-of-stock-alert';
+import { Navbar } from './shared/components/navbar/navbar';
 
 @Component({
   imports: [RouterOutlet, Navbar, OutOfStockAlert],
@@ -11,9 +11,12 @@ import { OutOfStockAlert } from './features/products/components/out-of-stock-ale
   templateUrl: './app.html',
 })
 export class App {
-  readonly auth = inject(Auth);
+  private readonly route = inject(ActivatedRoute);
+  readonly auth = inject(AuthService);
 
-  constructor() {
-    this.auth.check();
+  readonly insideApp = signal(false);
+
+  onPageActivated(): void {
+    this.insideApp.set(this.route.firstChild?.snapshot.data['insideApp'] === true);
   }
 }

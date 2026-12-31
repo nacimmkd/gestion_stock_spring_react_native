@@ -48,6 +48,9 @@
       [attr.inert]="hasPanel ? null : ''"
       aria-label="Panneau de détails"
     >
+      @if (deleteError()) {
+        <p class="delete-error" role="alert">{{ deleteError() }}</p>
+      }
       @if (mode === 'view') {
         <product-details
           [product]="selectedProductValue()"

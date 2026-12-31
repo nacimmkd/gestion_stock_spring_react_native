@@ -1,0 +1,23 @@
+<div class="actions">
+  <button
+    class="google"
+    type="button"
+    [disabled]="auth.isLoading() || auth.isAuthenticated()"
+    (click)="auth.loginWithGoogle()"
+  >
+    <span class="google-mark" aria-hidden="true">G</span>
+    Se connecter avec Google
+  </button>
+  <button
+    class="guest"
+    type="button"
+    [disabled]="auth.isLoading() || auth.isAuthenticated()"
+    (click)="auth.loginAsGuest()"
+  >
+    <mat-icon fontSet="material-symbols-outlined">person_outline</mat-icon>
+    Invité
+  </button>
+</div>
+@if (auth.error()) {
+  <p role="alert">{{ auth.error() }}</p>
+}

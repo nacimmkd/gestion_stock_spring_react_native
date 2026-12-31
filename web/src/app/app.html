@@ -1,9 +1,14 @@
-<main class="app-container">
-  <navbar (logout)="auth.logout()" />
-  <section class="content">
-    @if (auth.error()) { <p role="alert">{{ auth.error() }}</p> }
-    <router-outlet />
-  </section>
-</main>
-<out-of-stock-alert />
-
+<div [class.app-container]="insideApp()">
+  @if (insideApp()) {
+    <navbar (logout)="auth.logout()" />
+  }
+  <div [class.content]="insideApp()">
+    @if (insideApp() && auth.error()) {
+      <p role="alert">{{ auth.error() }}</p>
+    }
+    <router-outlet (activate)="onPageActivated()" />
+  </div>
+</div>
+@if (insideApp()) {
+  <out-of-stock-alert />
+}

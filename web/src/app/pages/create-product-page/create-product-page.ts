@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { extractApiError } from '../../shared/api/api-error';
 import { ProductCreateRequest } from '../../shared/api/types/types';
 import { ProductCreateForm } from '../../features/products/components/product-create-form/product-create-form';
 import { ProductService } from '../../features/products/services/product-service';
@@ -33,11 +34,7 @@ export class CreateProductPage {
         this.backToProducts();
       },
       error: (err) => {
-        const message =
-          err?.error?.message ||
-          (typeof err?.error === 'string' && err.error.trim() ? err.error : null) ||
-          'Impossible de créer le produit.';
-        this.error.set(message);
+        this.error.set(extractApiError(err, 'Impossible de créer le produit.'));
         this.submitting.set(false);
       },
     });

@@ -16,6 +16,7 @@ import {
   DEFAULT_STATUS_CONFIG,
   STATUS_CONFIG,
 } from '../../../../shared/config/stock-status.config';
+import { nonBlankValidator } from '../../../../shared/validators/non-blank.validator';
 import { CategorySelect } from '../../../categories/components/category-select/category-select';
 
 type FormField = 'name' | 'reference' | 'categoryId' | 'alertThreshold';
@@ -45,8 +46,8 @@ export class ProductUpdateForm {
   });
 
   form = this.fb.nonNullable.group({
-    name: ['', [Validators.required]],
-    reference: ['', [Validators.required]],
+    name: ['', [nonBlankValidator]],
+    reference: ['', [nonBlankValidator]],
     categoryId: ['', [Validators.required]],
     alertThreshold: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
     description: [''],
@@ -87,19 +88,12 @@ export class ProductUpdateForm {
   onSubmit(): void {
     if (this.submitting()) return;
 
-    const raw = this.form.getRawValue();
-    if (!raw.name.trim()) {
-      this.form.controls.name.setErrors({ required: true });
-    }
-    if (!raw.reference.trim()) {
-      this.form.controls.reference.setErrors({ required: true });
-    }
-
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
+    const raw = this.form.getRawValue();
     this.save.emit({
       name: raw.name.trim(),
       reference: raw.reference.trim(),

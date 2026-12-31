@@ -1,0 +1,161 @@
+:host {
+  display: block;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: linear-gradient(165deg, var(--surface-color) 20%, var(--background-color));
+  color: var(--text-color);
+  font-family: var(--font-family);
+}
+
+.wrap {
+  width: min(1200px, calc(100% - clamp(32px, 8vw, 144px)));
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 84px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navbar-background);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand mat-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 32px;
+  line-height: 32px;
+}
+
+.login-link {
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: var(--navbar-background);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.login-link:hover {
+  background-color: var(--secondary-hover);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding-block: clamp(40px, 8vh, 112px);
+}
+
+section {
+  min-width: 0;
+}
+
+h1 {
+  font-size: clamp(34px, 5.4vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+h1 span {
+  color: var(--accent-color);
+}
+
+p {
+  max-width: 46ch;
+  margin-block: 20px 28px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+login-actions {
+  width: min(100%, 320px);
+}
+
+.dashboard-preview {
+  display: block;
+  width: 100%;
+  max-width: 670px;
+  justify-self: center;
+  height: auto;
+  border-radius: var(--card-radius);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--text-color) 16%, transparent);
+}
+
+@media (max-width: 960px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: 40px;
+    padding-block: 48px 56px;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  p {
+    margin-inline: auto;
+  }
+
+  login-actions {
+    width: min(100%, 360px);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    height: 68px;
+  }
+
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+
+  .brand mat-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 26px;
+    line-height: 26px;
+  }
+
+  .login-link {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  main {
+    gap: 28px;
+    padding-block: 32px 44px;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin-block: 16px 24px;
+  }
+
+  login-actions {
+    width: 100%;
+  }
+}

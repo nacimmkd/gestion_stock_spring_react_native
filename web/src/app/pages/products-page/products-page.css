@@ -54,26 +54,23 @@
   width: 500px;
   max-width: 100%;
   min-width: 0;
+  --search-height: 42px;
 }
 
 .status-select {
   flex: 0 0 140px;
+  --select-height: 42px;
+  --select-font-size: 13px;
 }
 
-.header-search ::ng-deep input {
-  height: 42px;
-  min-height: 0;
-  font-size: 14px;
-}
-
-.header-search ::ng-deep button {
-  height: auto;
-}
-
-.status-select ::ng-deep button {
-  height: 42px;
-  min-height: 0;
+.delete-error {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--stock-out-bg);
+  color: var(--stock-out-color);
   font-size: 13px;
+  font-weight: 500;
 }
 
 /* ---------- Liste ---------- */

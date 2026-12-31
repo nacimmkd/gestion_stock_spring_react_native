@@ -39,8 +39,8 @@
         icon="layers"
         variant="primary"
       />
-      <stat-card label="Stock faible" [value]="d.lowStock ?? 0" icon="warning" variant="primary" />
-      <stat-card label="En rupture" [value]="d.outOfStock ?? 0" icon="error" variant="primary" />
+      <stat-card label="Stock faible" [value]="d.lowStock ?? 0" icon="warning" variant="warning" />
+      <stat-card label="En rupture" [value]="d.outOfStock ?? 0" icon="error" variant="danger" />
     </section>
 
     <section class="panels-grid">
