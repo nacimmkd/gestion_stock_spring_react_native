@@ -4,7 +4,7 @@ import { ProductCreateRequest } from '../../../../shared/api/types/types';
 import { nonBlankValidator } from '../../../../shared/validators/non-blank.validator';
 import { CategorySelect } from '../../../categories/components/category-select/category-select';
 
-type FormField = 'name' | 'reference' | 'categoryId' | 'quantity' | 'alertThreshold';
+type FormField = 'name' | 'reference' | 'barcode' | 'categoryId' | 'quantity' | 'alertThreshold';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +24,7 @@ export class ProductCreateForm {
   form = this.fb.nonNullable.group({
     name: ['', [nonBlankValidator]],
     reference: ['', [nonBlankValidator]],
+    barcode: ['', [Validators.maxLength(255)]],
     categoryId: ['', [Validators.required]],
     quantity: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
     alertThreshold: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
@@ -47,6 +48,7 @@ export class ProductCreateForm {
     const payload: ProductCreateRequest = {
       name: raw.name.trim(),
       reference: raw.reference.trim(),
+      barcode: raw.barcode.trim() || undefined,
       categoryId: raw.categoryId,
       quantity: Number(raw.quantity),
       alertThreshold: Number(raw.alertThreshold),

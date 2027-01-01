@@ -7,6 +7,7 @@ import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -22,6 +23,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
@@ -55,19 +57,31 @@ public class SecurityConfig {
         var unauthorized = new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED);
         var csrfTokens = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfTokens.setCookieCustomizer(cookie -> cookie.path("/").sameSite("Lax").secure(secure));
+        RequestMatcher bearerTokenRequest = request -> {
+            var authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
+            return authorization != null && authorization.startsWith("Bearer ");
+        };
         http
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(new JwtAuthenticationFilter(authService), AnonymousAuthenticationFilter.class)
-                .csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens))
+                .csrf(csrf -> csrf
+                        .spa()
+                        .csrfTokenRepository(csrfTokens)
+                        .ignoringRequestMatchers("/api/v1/auth/mobile/guest", "/api/v1/auth/mobile/refresh")
+                        .ignoringRequestMatchers(bearerTokenRequest))
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .requestCache(AbstractHttpConfigurer::disable)
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint(unauthorized))
                 .authorizeHttpRequests(requests -> requests
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**",
+                        .requestMatchers(HttpMethod.GET,
+                                "/actuator", "/actuator/**",
+                                "/v3/api-docs", "/v3/api-docs/**",
+                                "/swagger-ui.html", "/swagger-ui/**",
                                 "/oauth2/authorization/google", "/login/oauth2/code/google").permitAll()
-                        .requestMatchers(HttpMethod.POST, CookieService.REFRESH_PATH, "/api/v1/auth/guest").permitAll()
+                        .requestMatchers(HttpMethod.POST, CookieService.REFRESH_PATH, "/api/v1/auth/guest",
+                                "/api/v1/auth/mobile/guest", "/api/v1/auth/mobile/refresh").permitAll()
                         .anyRequest().authenticated());
 
         if (!clientId.isBlank() && !clientSecret.isBlank()) {

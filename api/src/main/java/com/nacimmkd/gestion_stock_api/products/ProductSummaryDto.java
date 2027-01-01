@@ -7,6 +7,7 @@ import java.util.UUID;
 public record ProductSummaryDto(
       UUID id,
       String name,
+      String barcode,
       CategoryDto category,
       int quantity,
       int alertThreshold,
@@ -17,6 +18,7 @@ public record ProductSummaryDto(
         return new ProductSummaryDto(
                 p.getId(),
                 p.getName(),
+                p.getBarcode(),
                 CategoryDto.of(p.getCategory()),
                 p.getQuantity(),
                 p.getAlertThreshold(),

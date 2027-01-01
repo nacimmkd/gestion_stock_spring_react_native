@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import StatCard from "../../../shared/components/StatCard";
-import Button from "../../../shared/components/Button";
-import Dialog from "../../../shared/components/Dialog";
-import LoadingState from "../../../shared/components/LoadingState";
-import Error from "../../../shared/components/Error";
-import { useFetch } from "../../../shared/hooks/useFetch";
-import type { ProductDetails, StockMovement } from "../../../shared/api/types";
-import ProductDetailsCard from "../components/ProductDetailsCard";
-import StockMovementForm from "../components/StockMovementForm";
-import { deleteProduct, getProduct, updateStock } from "../api";
+import StatCard from "../shared/components/StatCard";
+import Button from "../shared/components/Button";
+import Dialog from "../shared/components/Dialog";
+import LoadingState from "../shared/components/LoadingState";
+import Error from "../shared/components/Error";
+import { useFetch } from "../shared/hooks/useFetch";
+import type { ProductDetails, StockMovement } from "../shared/api/types";
+import ProductDetailsCard from "../features/products/components/ProductDetailsCard";
+import StockMovementForm from "../features/products/components/StockMovementForm";
+import { deleteProduct, getProduct, updateStock } from "../features/products/api";
 
 type Props = StaticScreenProps<{ productId: string }>;
 

@@ -37,12 +37,14 @@ public class GuestDataSeeder {
                     categoryId, tenantId, entry.getKey());
 
             for (var product : entry.getValue()) {
+                int currentNumber = number++;
                 jdbc.update("""
-                        INSERT INTO products (id, tenant_id, category_id, name, reference,
+                        INSERT INTO products (id, tenant_id, category_id, name, reference, barcode,
                                               quantity, alert_threshold, created_at, updated_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, now(), now())""",
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, now(), now())""",
                         UUID.randomUUID(), tenantId, categoryId, product,
-                        "REF-%03d".formatted(number++),
+                        "REF-%03d".formatted(currentNumber),
+                        "300000000%04d".formatted(currentNumber),
                         random.nextInt(0, 20), 10);
             }
         }

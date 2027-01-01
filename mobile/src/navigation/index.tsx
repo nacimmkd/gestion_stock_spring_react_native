@@ -1,18 +1,21 @@
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import ProductListScreen from "../features/products/screens/ProductListScreen";
-import ProductDetailsScreen from "../features/products/screens/ProductDetailsScreen";
+import ProductListScreen from "../screens/ProductListScreen";
+import ProductDetailsScreen from "../screens/ProductDetailsScreen";
 import {createStaticNavigation, type StaticParamList} from "@react-navigation/native";
-import DashboardScreen from "../features/dashboard/screens/DashboardScreen";
-import ProductCreateScreen from "../features/products/screens/ProductCreateScreen";
+import DashboardScreen from "../screens/DashboardScreen";
+import ProductCreateScreen from "../screens/ProductCreateScreen";
 import {Feather} from "@expo/vector-icons";
 import Logo from "../shared/components/Logo";
-import ProductUpdateScreen from "../features/products/screens/ProductUpdateScreen";
+import ProductUpdateScreen from "../screens/ProductUpdateScreen";
+import LogoutButton from "../features/auth/components/LogoutButton";
+import HomePage from "../screens/HomePage";
 
 const Tabs = createBottomTabNavigator({
     screenOptions: {
         headerShown: true,
         headerTitle: () => (<Logo/>),
+        headerRight: () => (<LogoutButton/>),
         headerStyle: {
             backgroundColor: '#F3F4F6',
         },
@@ -30,6 +33,15 @@ const Tabs = createBottomTabNavigator({
         },
     },
     screens: {
+        Home: {
+            screen : HomePage,
+            options: {
+                title: 'home',
+                tabBarIcon: ({ color, size }) => (
+                    <Feather name="home" size={size} color={color} />
+                ),
+            },
+        },
         Products: {
             screen: ProductListScreen,
             options: {

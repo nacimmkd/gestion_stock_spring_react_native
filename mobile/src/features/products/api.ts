@@ -19,6 +19,15 @@ export async function getProduct(id: string): Promise<ProductDetails> {
     return data;
 }
 
+export async function getProductByBarcode(barcode: string): Promise<ProductDetails | null> {
+    const { data } = await api.get<ProductPage>("/products", {
+        params: { barcode, size: 1 },
+    });
+    const match = data.content?.[0];
+    if (!match?.id) return null;
+    return getProduct(match.id);
+}
+
 export async function createProduct(request: ProductCreateRequest):  Promise<ProductDetails>  {
     const { data } = await api.post<ProductDetails>("/products", request);
     return data;

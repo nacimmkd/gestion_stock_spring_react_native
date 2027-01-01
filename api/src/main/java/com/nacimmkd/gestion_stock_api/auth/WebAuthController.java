@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-public class AuthController {
+public class WebAuthController {
 
     private final AuthService authService;
     private final CookieService cookies;

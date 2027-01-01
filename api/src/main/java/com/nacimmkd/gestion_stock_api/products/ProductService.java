@@ -20,8 +20,9 @@ public class ProductService {
     private final CategoryRepository categoryRepository;
 
 
-    public Page<ProductSummaryDto> getAll(String search, UUID categoryId, StockStatus status, Pageable pageable) {
-        var spec = ProductSpecs.nameOrCategoryContains(search)
+    public Page<ProductSummaryDto> getAll(String search, String barcode, UUID categoryId, StockStatus status, Pageable pageable) {
+        var spec = ProductSpecs.nameOrCategoryOrBarcodeContains(search)
+                .and(ProductSpecs.hasBarcode(barcode))
                 .and(ProductSpecs.hasCategory(categoryId))
                 .and(ProductSpecs.hasStatus(status));
 
@@ -42,10 +43,16 @@ public class ProductService {
             throw new ProductAlreadyExistsException("Un produit avec cet référence existe déjà");
         }
 
+        var barcode = normalizeBarcode(req.barcode());
+        if (barcode != null && this.productRepository.existsByBarcode(barcode)) {
+            throw new ProductAlreadyExistsException("Un produit avec ce code-barres existe déjà");
+        }
+
         var category = getCategoryByIdOrThrow(req.categoryId());
         var product = Product.create(
                 req.name(),
                 req.reference(),
+                barcode,
                 req.description(),
                 category,
                 req.quantity(),
@@ -61,10 +68,17 @@ public class ProductService {
         if (this.productRepository.existsByReferenceAndIdNot(req.reference(), product.getId())) {
             throw new ProductAlreadyExistsException("Référence déjà utilisée");
         }
+
+        var barcode = normalizeBarcode(req.barcode());
+        if (barcode != null && this.productRepository.existsByBarcodeAndIdNot(barcode, product.getId())) {
+            throw new ProductAlreadyExistsException("Code-barres déjà utilisé");
+        }
+
         var category = getCategoryByIdOrThrow(req.categoryId());
         product.update(
                 req.name(),
                 req.reference(),
+                barcode,
                 req.description(),
                 category,
                 req.alertThreshold()
@@ -106,6 +120,13 @@ public class ProductService {
     private Category getCategoryByIdOrThrow(UUID req) {
         return this.categoryRepository.findById(req)
                 .orElseThrow(() -> new CategoryNotFoundException("Catégorie introuvable"));
+    }
+
+    private String normalizeBarcode(String barcode) {
+        if (barcode == null || barcode.isBlank()) {
+            return null;
+        }
+        return barcode.trim();
     }
 
 }

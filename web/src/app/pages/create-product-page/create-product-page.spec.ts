@@ -35,11 +35,12 @@ describe('CreateProductPage', () => {
 
   it('creates the product with trimmed values and returns to the list', () => {
     const { form, createProduct, navigate, element } = setup();
-    form.form.patchValue({ name: ' Clavier ', reference: ' ABC ', categoryId: '1' });
+    form.form.patchValue({ name: ' Clavier ', reference: ' ABC ', barcode: ' 3760000000001 ', categoryId: '1' });
     element.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     expect(createProduct).toHaveBeenCalledWith({
       name: 'Clavier',
       reference: 'ABC',
+      barcode: '3760000000001',
       categoryId: '1',
       quantity: 0,
       alertThreshold: 0,

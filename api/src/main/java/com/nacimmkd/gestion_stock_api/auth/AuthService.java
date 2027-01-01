@@ -23,7 +23,8 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class AuthService {
+public class
+AuthService {
 
     private final UserRepository users;
     private final JwtService jwtService;
@@ -51,16 +52,13 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public Jwt refresh(String refreshToken) {
-        JwtService.RefreshClaims claims;
+        UserPrincipal principal;
         try {
-            claims = jwtService.parseRefresh(refreshToken);
+            principal = jwtService.parse(refreshToken, JwtType.REFRESH);
         } catch (JwtException | IllegalArgumentException e) {
             throw unauthorized();
         }
-        var user = getUserOrThrow(claims.principal());
-        if (claims.tokenVersion() != user.getRefreshTokenVersion()) {
-            throw unauthorized();
-        }
+        var user = getUserOrThrow(principal);
         return jwtService.generate(user, JwtType.ACCESS);
     }
 

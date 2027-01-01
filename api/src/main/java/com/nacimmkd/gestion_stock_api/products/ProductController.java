@@ -24,11 +24,13 @@ public class ProductController {
     public ResponseEntity<Page<ProductSummaryDto>> getProducts(
             @PageableDefault(size = 6, sort = "createdAt" , direction = Sort.Direction.DESC) Pageable pageable,
             @RequestParam(required = false) String search,
+            @RequestParam(required = false) String barcode,
             @RequestParam(required = false) UUID categoryId,
-            @RequestParam(required = false)StockStatus status
+            @RequestParam(required = false) StockStatus status
             ) {
         return ResponseEntity.ok(this.productService.getAll(
                 search,
+                barcode,
                 categoryId,
                 status,
                 pageable

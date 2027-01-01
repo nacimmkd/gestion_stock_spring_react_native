@@ -10,6 +10,7 @@ import java.util.UUID;
 public record ProductCreateRequest(
         @NotBlank String name,
         @NotBlank String reference,
+        @Size(max = 255) String barcode,
         @NotNull UUID categoryId,
         @NotNull @PositiveOrZero int quantity,
         @NotNull @PositiveOrZero int alertThreshold,

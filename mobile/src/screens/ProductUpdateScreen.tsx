@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import Button from "../../../shared/components/Button";
-import Dialog from "../../../shared/components/Dialog";
-import LoadingState from "../../../shared/components/LoadingState";
-import Error from "../../../shared/components/Error";
-import { useFetch } from "../../../shared/hooks/useFetch";
-import ProductForm from "../components/ProductFrom";
-import { getProduct, updateProduct } from "../api";
-import { productUpdateSchema } from "../schema";
+import Button from "../shared/components/Button";
+import Dialog from "../shared/components/Dialog";
+import LoadingState from "../shared/components/LoadingState";
+import Error from "../shared/components/Error";
+import { useFetch } from "../shared/hooks/useFetch";
+import ProductForm from "../features/products/components/ProductFrom";
+import { getProduct, updateProduct } from "../features/products/api";
+import { productUpdateSchema } from "../features/products/schema";
 import {
     EMPTY_PRODUCT_FORM,
     toFormErrors,
     toFormValues,
     type ProductFormErrors,
     type ProductFormValues,
-} from "../form";
+} from "../features/products/form";
 
 type Props = StaticScreenProps<{ productId: string }>;
 

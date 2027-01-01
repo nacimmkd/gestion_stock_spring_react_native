@@ -29,6 +29,10 @@ public interface ProductRepository extends JpaRepository<Product, UUID>, JpaSpec
 
     boolean existsByReferenceAndIdNot(String reference, UUID id);
 
+    boolean existsByBarcode(String barcode);
+
+    boolean existsByBarcodeAndIdNot(String barcode, UUID id);
+
     @Query("""
         SELECT COUNT(p) AS totalProducts,
                COALESCE(SUM(p.quantity), 0) AS totalQuantity,

@@ -123,6 +123,7 @@ export interface components {
     ProductUpdateRequest: {
       name: string;
       reference: string;
+      barcode?: string;
       /** Format: uuid */
       categoryId: string;
       /** Format: int32 */
@@ -139,6 +140,7 @@ export interface components {
       id?: string;
       name?: string;
       reference?: string;
+      barcode?: string;
       description?: string;
       category?: components['schemas']['CategoryDto'];
       /** Format: int32 */
@@ -153,6 +155,7 @@ export interface components {
     ProductCreateRequest: {
       name: string;
       reference: string;
+      barcode?: string;
       /** Format: uuid */
       categoryId: string;
       /** Format: int32 */

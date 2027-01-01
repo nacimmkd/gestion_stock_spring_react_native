@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -23,9 +24,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
                                     @NonNull FilterChain chain) throws ServletException, IOException {
-        var cookie = WebUtils.getCookie(request, CookieService.ACCESS_COOKIE_NAME);
-        if (cookie != null) {
-            var principal = authService.authenticate(cookie.getValue());
+        var token = extractToken(request);
+        if (token != null) {
+            var principal = authService.authenticate(token);
             if (principal.isPresent()) {
                 var user = principal.get();
                 var authentication = UsernamePasswordAuthenticationToken.authenticated(
@@ -37,5 +38,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         chain.doFilter(request, response);
+    }
+
+    private String extractToken(HttpServletRequest request) {
+        var authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
+        if (authorization != null && authorization.startsWith("Bearer ")) {
+            return authorization.substring(7);
+        }
+        var cookie = WebUtils.getCookie(request, CookieService.ACCESS_COOKIE_NAME);
+        return cookie != null ? cookie.getValue() : null;
     }
 }

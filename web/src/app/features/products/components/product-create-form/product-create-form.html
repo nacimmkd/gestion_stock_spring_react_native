@@ -53,6 +53,23 @@
       </div>
     </div>
 
+    <div class="field">
+      <label class="field-label" for="barcode">
+        Code-barres <span class="optional">(optionnel)</span>
+      </label>
+      <input
+        id="barcode"
+        type="text"
+        formControlName="barcode"
+        class="field-control"
+        [class.invalid]="isInvalid('barcode')"
+        placeholder="Ex : 3760000000001"
+      />
+      @if (isInvalid('barcode')) {
+        <span class="field-error">255 caractères maximum.</span>
+      }
+    </div>
+
     <div class="field field-grow">
       <label class="field-label" for="description">
         Description <span class="optional">(optionnel)</span>

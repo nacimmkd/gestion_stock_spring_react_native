@@ -1,11 +1,11 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import StatCard from "../../../shared/components/StatCard";
-import CercleChart from "../../../shared/components/CercleChart";
-import LoadingState from "../../../shared/components/LoadingState";
-import Error from "../../../shared/components/Error";
-import { useFetch } from "../../../shared/hooks/useFetch";
-import type { CategoryCount } from "../../../shared/api/types";
-import { getDashboard } from "../api";
+import StatCard from "../shared/components/StatCard";
+import CercleChart from "../shared/components/CercleChart";
+import LoadingState from "../shared/components/LoadingState";
+import Error from "../shared/components/Error";
+import { useFetch } from "../shared/hooks/useFetch";
+import type { CategoryCount } from "../shared/api/types";
+import { getDashboard } from "../features/dashboard/api";
 
 
 export default function DashboardScreen() {

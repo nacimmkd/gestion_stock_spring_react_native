@@ -47,19 +47,11 @@ public class JwtService {
                 .claim("email", principal.email())
                 .claim("emailVerified", principal.emailVerified())
                 .issuedAt(Date.from(now)).expiration(Date.from(now.plus(lifetime)));
-        if (type == JwtType.REFRESH) {
-            builder.claim("ver", user.getRefreshTokenVersion());
-        }
         return new Jwt(builder.signWith(key, Jwts.SIG.HS256).compact(), lifetime);
     }
 
     public UserPrincipal parse(String token, JwtType expectedType) {
         return toPrincipal(parseClaims(token, expectedType));
-    }
-
-    public RefreshClaims parseRefresh(String token) {
-        var claims = parseClaims(token, JwtType.REFRESH);
-        return new RefreshClaims(toPrincipal(claims), required(claims, "ver", Integer.class));
     }
 
     private Claims parseClaims(String token, JwtType expectedType) {
@@ -86,6 +78,4 @@ public class JwtService {
         }
         return value;
     }
-
-    public record RefreshClaims(UserPrincipal principal, int tokenVersion) {}
 }

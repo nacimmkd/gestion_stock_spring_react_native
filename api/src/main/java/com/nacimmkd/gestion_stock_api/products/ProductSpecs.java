@@ -9,15 +9,23 @@ public final class ProductSpecs {
 
     private ProductSpecs() {}
 
-    public static Specification<Product> nameOrCategoryContains(String search) {
+    public static Specification<Product> nameOrCategoryOrBarcodeContains(String search) {
         return (root, query, cb) -> {
             if (search == null || search.isBlank()) return null;
 
             var pattern = "%" + search.trim().toLowerCase() + "%";
             return cb.or(
                     cb.like(cb.lower(root.get("name")), pattern),
-                    cb.like(cb.lower(root.get("category").get("name")), pattern)
+                    cb.like(cb.lower(root.get("category").get("name")), pattern),
+                    cb.like(cb.lower(root.get("barcode")), pattern)
             );
+        };
+    }
+
+    public static Specification<Product> hasBarcode(String barcode) {
+        return (root, query, cb) -> {
+            if (barcode == null || barcode.isBlank()) return null;
+            return cb.equal(root.get("barcode"), barcode.trim());
         };
     }
 

@@ -1,14 +1,14 @@
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import SearchBar from "../../../shared/components/SearchBar";
-import Button from "../../../shared/components/Button";
-import Error from "../../../shared/components/Error";
-import type { ProductSummary } from "../../../shared/api/types";
-import ProductCard from "../components/ProductCard";
-import StockStatusFilter from "../components/StockStatusFilter";
-import { useProductList } from "../hooks/useProductList";
-import {countsByStatus} from "../api";
-import {useFetch} from "../../../shared/hooks/useFetch";
+import SearchBar from "../shared/components/SearchBar";
+import Button from "../shared/components/Button";
+import Error from "../shared/components/Error";
+import type { ProductSummary } from "../shared/api/types";
+import ProductCard from "../features/products/components/ProductCard";
+import StockStatusFilter from "../features/products/components/StockStatusFilter";
+import { useProductList } from "../features/products/hooks/useProductList";
+import {countsByStatus} from "../features/products/api";
+import {useFetch} from "../shared/hooks/useFetch";
 
 export default function ProductListScreen() {
     const navigation = useNavigation();

@@ -30,6 +30,9 @@ public class Product {
     @Column(nullable = false)
     private String reference;
 
+    @Column
+    private String barcode;
+
     @Column(length = 1000)
     private String description;
 
@@ -52,11 +55,12 @@ public class Product {
     private Instant updatedAt;
 
 
-    public static Product create(String name, String reference, String description,
+    public static Product create(String name, String reference, String barcode, String description,
                                  Category category, int quantity, int alertThreshold) {
         Product p = new Product();
         p.name = name;
         p.reference = reference;
+        p.barcode = barcode;
         p.description = description;
         p.category = category;
         p.quantity = quantity;
@@ -64,10 +68,11 @@ public class Product {
         return p;
     }
 
-    public void update(String name, String reference, String description,
+    public void update(String name, String reference, String barcode, String description,
                        Category category, int alertThreshold) {
         this.name = name;
         this.reference = reference;
+        this.barcode = barcode;
         this.description = description;
         this.category = category;
         this.alertThreshold = alertThreshold;

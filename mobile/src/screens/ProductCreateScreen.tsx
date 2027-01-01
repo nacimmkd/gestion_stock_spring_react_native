@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import Button from "../../../shared/components/Button";
-import Dialog from "../../../shared/components/Dialog";
-import ProductForm from "../components/ProductFrom";
-import { createProduct } from "../api";
-import { schema } from "../schema";
+import Button from "../shared/components/Button";
+import Dialog from "../shared/components/Dialog";
+import ProductForm from "../features/products/components/ProductFrom";
+import { createProduct } from "../features/products/api";
+import { schema } from "../features/products/schema";
 import {
     EMPTY_PRODUCT_FORM,
     toFormErrors,
     type ProductFormErrors,
     type ProductFormValues,
-} from "../form";
+} from "../features/products/form";
 
 export default function ProductCreateScreen() {
     const navigation = useNavigation();

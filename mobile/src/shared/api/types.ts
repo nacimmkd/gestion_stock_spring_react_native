@@ -3,6 +3,7 @@ import type { components } from './generated/schema';
 type Schemas = components['schemas'];
 
 export type Category = Schemas['CategoryDto'];
+export type CategoryRequest = Schemas['CategoryRequest'];
 
 export type ProductSummary = Schemas['ProductSummaryDto'];
 export type ProductDetails = Schemas['ProductDetailsDto'];
@@ -17,8 +18,15 @@ export type StockMovement = 'ENTREE' | 'SORTIE';
 export type PagedProduct = Schemas['PageProductSummaryDto'];
 export type StockCount = components["schemas"]["StockCountDto"];
 
+export type Jwt = Schemas['Jwt'];
+export type AuthTokens = Schemas['AuthTokens'];
+export type RefreshTokenRequest = Schemas['RefreshTokenRequest'];
+export type AuthenticatedUser = Schemas['AuthenticatedUser'];
+export type ErrorDto = Schemas['ErrorDto'];
+
 export interface ProductFilters {
     search?: string;
+    barcode?: string;
     status?: StockStatus;
     page?: number;
     size?: number;

@@ -4,6 +4,7 @@ import {ProductDetails} from "../../shared/api/types";
 export type ProductFormValues = {
     name: string;
     reference: string;
+    barcode: string;
     categoryId: string | null;
     quantity: string;
     alertThreshold: string;
@@ -15,6 +16,7 @@ export type ProductFormErrors = Partial<Record<keyof ProductFormValues, string>>
 export const EMPTY_PRODUCT_FORM: ProductFormValues = {
     name: "",
     reference: "",
+    barcode: "",
     categoryId: null,
     quantity: "",
     alertThreshold: "",
@@ -37,6 +39,7 @@ export function toFormValues(product: ProductDetails): ProductFormValues {
     return {
         name: product.name ?? "",
         reference: product.reference ?? "",
+        barcode: product.barcode ?? "",
         categoryId: product.category?.id ?? null,
         quantity: String(product.quantity ?? ""),
         alertThreshold: String(product.alertThreshold ?? ""),
